@@ -10,41 +10,41 @@ docs/
   data/
     2024-02.js            une version de quiz = un fichier
   images/
-    2024-02/              les images de cette version
+    2024-02/              images locales de cette version (facultatif si les images sont en ligne)
 ```
 
-## Nommage des images
+## Fonctionnement
 
-Le nom indique la vérité, sans rien d'autre :
+- Une question = une image, deux boutons : « IA » ou « Réelle ».
+- Après le clic : l'image est entourée en vert (bonne réponse) ou en rouge (mauvaise), le verdict « Vrai » ou « Faux » s'affiche, puis l'explication.
+- Le lecteur ne lit pas le nom du fichier : la vérité vient de `isAI` dans le JSON.
 
-- `ai-<sujet>-NN.jpg` : image générée par IA
-- `real-<sujet>-NN.jpg` : photo réelle
-- `aiexplain-<sujet>-NN.jpg` : image d'explication (pourquoi elle est IA), affichée après la réponse
+## Images
 
-Le numéro `NN` suit le sujet. Pour un quiz « IA ou pas », une seule image par question.
+- **En ligne** : mettre l'URL complète dans `image` (ex. `"https://…/grenouille.jpg"`).
+- **En local** : déposer le fichier dans `images/<dossier>/` et mettre seulement son nom dans `image`.
+- Convention de nommage suggérée : le fichier IA se termine par `1` (ex. `faune-grenouille1.jpg`), la photo réelle n'a pas de suffixe (ex. `faune-grenouille.jpg`). Ce n'est qu'une convention pour vous, le lecteur ne s'en sert pas.
+- L'image d'explication (`explain.image`) est optionnelle, elle s'affiche après la réponse.
 
-## Types de question
+## Ajouter une question
 
-- `compare` : deux images (`real` et `ai`), l'utilisateur choisit la réelle. L'ordre gauche/droite est tiré au hasard.
-- `single` : une image (`image`), `isAI: true|false`, l'utilisateur répond « IA » ou « réelle ».
-
-Exemple `single` :
+Ajouter un objet dans `questions` du fichier de la version :
 
 ```js
 {
   id: "portrait-01",
   category: { fr: "Personnes", en: "People" },
-  type: "single",
-  image: "ai-personnes-01.jpg",
-  isAI: true,
-  explain: { image: "aiexplain-personnes-01.jpg", text: { fr: "…", en: "…" } }
+  image: "portrait-01.jpg",     // ou une URL complète
+  isAI: true,                   // true = IA, false = réelle
+  explain: {                    // optionnel
+    image: "aiexplain-portrait.jpg",   // optionnel
+    text: { fr: "…", en: "…" }
+  }
 }
 ```
 
-`explain` est optionnel. Les textes peuvent être `fr` seul : le français sert de repli.
+Si seul le français est écrit, il sert de repli pour l'anglais.
 
-## Faire évoluer
+## Nouvelle version (évolution dans le temps)
 
-- **Ajouter une question** : ajouter un objet dans `questions` du fichier de la version.
-- **Nouvelle version** (images plus récentes) : copier `2024-02.js` en `2026-XX.js`, changer `id`, `folder`, `version`, `date`, ajouter le `<script>` dans `index.html`, et placer les images dans `images/2026-XX/`. Les versions restent côte à côte, ce qui permet de montrer l'évolution de la qualité des images.
-- **Mettre à jour une version** : incrémenter `version` pour que le lecteur l'affiche.
+Copier `2024-02.js` en `2026-XX.js`, changer `id`, `folder`, `version` et `date`, ajouter le `<script>` correspondant dans `index.html` (après celui de 2024-02), puis remplir les questions avec les nouvelles images. Les versions restent côte à côte dans le menu déroulant, ce qui permet de comparer la qualité des images d'une année à l'autre. Pour corriger une version existante, incrémenter `version`.
