@@ -56,6 +56,7 @@ const I18N = {
     ok: "Vrai",
     ko: "Faux",
     why: "Pourquoi ?",
+    openExplain: "Ouvrir l'image explicative",
     next: "Suivant",
     restart: "Recommencer",
     score: "Score",
@@ -70,6 +71,7 @@ const I18N = {
     ok: "True",
     ko: "False",
     why: "Why?",
+    openExplain: "Open the explanatory image",
     next: "Next",
     restart: "Restart",
     score: "Score",
@@ -166,7 +168,13 @@ function reveal(app, q, ok) {
   if (q.explain) {
     const box = el("div", { class: "explain" });
     box.append(el("strong", { text: t("why") }));
-    if (q.explain.image) box.append(el("img", { src: src(q.explain.image), alt: "", style: "max-width:100%;border-radius:8px;margin:8px 0" }));
+    if (q.explain.image) {
+      const link = el("a", { href: src(q.explain.image), target: "_blank", rel: "noopener" }, [
+        el("img", { src: src(q.explain.image), alt: "", style: "max-width:100%;border-radius:8px;margin:8px 0;display:block" })
+      ]);
+      box.append(link);
+      box.append(el("a", { href: src(q.explain.image), target: "_blank", rel: "noopener", text: t("openExplain") }));
+    }
     box.append(el("p", { text: txt(q.explain.text) }));
     fb.append(box);
   }
