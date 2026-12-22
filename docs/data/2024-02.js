@@ -1,11 +1,13 @@
 // Quiz "2024-02" — images et indices issus de l'article Britannica Education (févr. 2024),
-// reformulés. Chaque paire d'images donne deux questions : l'image IA et l'image réelle.
+// reformulés. Chaque paire d'images donne une question comparative : trouver la photo réelle.
 // image : nom de fichier dans images/2024-02/ OU URL complète.
 // Convention de nommage : fichier IA = suffixe "-1" ; photo réelle = sans suffixe.
 // Pour une nouvelle version : copier ce fichier (ex. 2026-06.js), changer id/folder/version,
 // puis ajouter le <script> correspondant dans index.html.
 window.QUIZZES = window.QUIZZES || [];
 
+// Accolades : gardent les const propres à ce fichier, pour pouvoir le copier sans conflit.
+{
 const PREFIX = "be-blog-quiz-real-or-ai-";
 const EXPLAIN = "be-blog-real-or-ai-comparison-";
 
@@ -92,16 +94,10 @@ const PAIRS = [
   }
 ];
 
-const QUESTIONS = PAIRS.flatMap((p) => [
-  {
-    id: p.id + "-ai", category: p.category, image: p.ai, isAI: true,
-    explain: { image: p.explain, text: p.text }
-  },
-  {
-    id: p.id + "-real", category: p.category, image: p.real, isAI: false,
-    explain: { image: p.explain, text: p.text }
-  }
-]);
+const QUESTIONS = PAIRS.map((p) => ({
+  id: p.id, category: p.category, type: "compare", real: p.real, ai: p.ai,
+  explain: { image: p.explain, text: p.text }
+}));
 
 window.QUIZZES.push({
   id: "2024-02",
@@ -115,3 +111,4 @@ window.QUIZZES.push({
   },
   questions: QUESTIONS
 });
+}

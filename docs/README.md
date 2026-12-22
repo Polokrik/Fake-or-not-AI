@@ -15,9 +15,13 @@ docs/
 
 ## Fonctionnement
 
-- Une question = une image, deux boutons : « IA » ou « Réelle ».
-- Après le clic : l'image est entourée en vert (bonne réponse) ou en rouge (mauvaise), le verdict « Vrai » ou « Faux » s'affiche, puis l'explication.
-- Le lecteur ne lit pas le nom du fichier : la vérité vient de `isAI` dans le JSON.
+Deux types de question :
+
+- `compare` : deux images côte à côte (ordre tiré au hasard), on clique sur la photo réelle.
+- `single` (par défaut) : une image ou une vidéo, deux boutons « IA » ou « Réelle ».
+
+Après le clic : contour vert ou rouge, verdict « Vrai » ou « Faux », puis l'explication.
+Le lecteur ne lit pas le nom du fichier : la vérité vient des champs `real` / `ai` ou `isAI`.
 
 ## Images
 
@@ -28,23 +32,33 @@ docs/
 
 ## Ajouter une question
 
-Ajouter un objet dans `questions` du fichier de la version :
+Ajouter un objet dans `questions` (ou dans `PAIRS` pour `2024-02.js`) :
 
 ```js
-{
-  id: "portrait-01",
-  category: { fr: "Personnes", en: "People" },
-  image: "portrait-01.jpg",     // ou une URL complète
-  isAI: true,                   // true = IA, false = réelle
-  explain: {                    // optionnel
-    image: "aiexplain-portrait.jpg",   // optionnel
-    text: { fr: "…", en: "…" }
-  }
-}
+// Comparatif
+{ id: "chat", category: { fr: "Faune", en: "Wildlife" }, type: "compare",
+  real: "chat.jpg", ai: "chat1.jpg",
+  explain: { image: "chat-explain.webp", text: { fr: "…", en: "…" } } }
+
+// IA ou pas : image, ou video: "clip.mp4"
+{ id: "portrait", category: { fr: "Personnes", en: "People" }, type: "single",
+  image: "portrait1.jpg", isAI: true,
+  explain: { text: { fr: "…", en: "…" } } }
 ```
+
+`explain` est optionnel. Ne pas mettre une image explicative montrant les deux photos sur une question `single` : elle donnerait la réponse de l'autre.
+`perGame: 20` sur un quiz limite chaque partie à 20 questions tirées au hasard.
 
 Si seul le français est écrit, il sert de repli pour l'anglais.
 
 ## Nouvelle version (évolution dans le temps)
 
 Copier `2024-02.js` en `2026-XX.js`, changer `id`, `folder`, `version` et `date`, ajouter le `<script>` correspondant dans `index.html` (après celui de 2024-02), puis remplir les questions avec les nouvelles images. Les versions restent côte à côte dans le menu déroulant, ce qui permet de comparer la qualité des images d'une année à l'autre. Pour corriger une version existante, incrémenter `version`.
+
+## Quiz importés en local
+
+```
+python3 tools/import_local.py --limit 20
+```
+
+Télécharge des exemples de Sightengine (images et vidéos), realorai.dev et hfarid.org dans `docs/local/`. Ce dossier est ignoré par git : usage personnel uniquement, ces médias ne nous appartiennent pas. Sans lui, le lecteur affiche seulement les quiz du dépôt.
