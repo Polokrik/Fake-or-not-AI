@@ -24,8 +24,8 @@ const PAIRS = [
     id: "titanic", category: { fr: "Événements historiques", en: "Historical events" },
     ai: PREFIX + "titanic-1-ai.jpg", real: PREFIX + "titanic-real.jpg", explain: "blog-real-or-ai-titanic-aiexplain.webp",
     text: {
-      fr: "Le vrai Titanic avait un mât et quatre cheminées ; l'image IA en montre trois mâts et trois cheminées. L'éclairage est aussi incohérent : des rayons de soleil réapparaissent au milieu du navire alors que le soleil est derrière. Une recherche comparative en ligne suffit à le vérifier.",
-      en: "The real Titanic had one mast and four funnels; the AI image shows three masts and three funnels. The lighting is also inconsistent: sun rays reappear in the middle of the ship while the sun is behind it. A quick comparison search online settles it."
+      fr: "Le vrai Titanic avait deux mâts et quatre cheminées ; l'image IA n'a que trois cheminées et ajoute plusieurs mâts à l'avant. L'éclairage est aussi incohérent : des rayons de soleil réapparaissent au milieu du navire alors que le soleil est derrière. Une recherche en ligne suffit à le vérifier. À noter : la vraie photo a elle aussi été retouchée, le reflet orangé sur l'eau n'est pas d'époque.",
+      en: "The real Titanic had two masts and four funnels; the AI image has only three funnels and adds several masts at the bow. The lighting is also inconsistent: sun rays reappear in the middle of the ship while the sun is behind it. A quick online search settles it. Note that the real photo was retouched too: the orange glow on the water is not original."
     }
   },
   {
